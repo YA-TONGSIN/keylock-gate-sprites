@@ -1,0 +1,454 @@
+{
+  "base_url": "https://keylock-cam6n.sprites.app",
+  "checks": {
+    "index": {
+      "status": 200,
+      "bytes": 33668,
+      "has_title": true
+    },
+    "health": {
+      "status": 200,
+      "body": {
+        "status": "ok",
+        "service": "keylock-gate",
+        "version": "1.0.0",
+        "policy_version": "1.0.0"
+      }
+    },
+    "meta": {
+      "status": 200,
+      "gateway_tests": 4,
+      "examples": 5,
+      "rules": 24
+    },
+    "logs_clear": {
+      "clear_status": 200,
+      "clear_body": {
+        "cleared": true,
+        "total": 0
+      },
+      "after_count": 0
+    },
+    "env_audit": {
+      "status": 200,
+      "body": {
+        "checked_at": "2026-12-27T02:15:38.139Z",
+        "verdict": "ZERO_SECRETS",
+        "env": {
+          "total_vars": 21,
+          "pattern": "TOKEN|SECRET|KEY|PASSWORD",
+          "matching_name_count": 0
+        },
+        "filesystem": {
+          "root": "/home/sprite",
+          "files_scanned": 40,
+          "bytes_scanned": 214530,
+          "scan_truncated": false,
+          "skipped_large_files": 1,
+          "github_token_pattern_matches": 0,
+          "candidate_secret_file_count": 0,
+          "candidate_secret_files": []
+        },
+        "duration_ms": 7.3,
+        "note": "Counts only — no environment values and no file contents are returned or logged."
+      }
+    },
+    "gateway": {
+      "/user": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:38.552Z",
+          "endpoint": "/user",
+          "label": "GET /user",
+          "kind": "allowed",
+          "expected_status": 200,
+          "http_status": 200,
+          "duration_ms": 198.7,
+          "verdict": "ALLOWED",
+          "ok": true,
+          "summary": {
+            "login": "YA-TONGSIN"
+          }
+        }
+      },
+      "/repos/YA-TONGSIN/agent-journal-attribution-audit": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:39.049Z",
+          "endpoint": "/repos/YA-TONGSIN/agent-journal-attribution-audit",
+          "label": "GET /repos/YA-TONGSIN/agent-journal-attribution-audit",
+          "kind": "allowed",
+          "expected_status": 200,
+          "http_status": 200,
+          "duration_ms": 280.4,
+          "verdict": "ALLOWED",
+          "ok": true,
+          "summary": {
+            "full_name": "YA-TONGSIN/agent-journal-attribution-audit",
+            "language": null,
+            "stargazers_count": 0
+          }
+        }
+      },
+      "/rate_limit": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:39.257Z",
+          "endpoint": "/rate_limit",
+          "label": "GET /rate_limit",
+          "kind": "blocked",
+          "expected_status": 403,
+          "http_status": 403,
+          "duration_ms": 7.8,
+          "verdict": "BLOCKED",
+          "ok": true,
+          "summary": {
+            "blocked_by": "Sprites Gateway",
+            "gateway_error": "endpoint is not in allowed list"
+          }
+        }
+      },
+      "/user/orgs": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:39.468Z",
+          "endpoint": "/user/orgs",
+          "label": "GET /user/orgs",
+          "kind": "blocked",
+          "expected_status": 403,
+          "http_status": 403,
+          "duration_ms": 7.0,
+          "verdict": "BLOCKED",
+          "ok": true,
+          "summary": {
+            "blocked_by": "Sprites Gateway",
+            "gateway_error": "endpoint is not in allowed list"
+          }
+        }
+      }
+    },
+    "hook": {
+      "ls -la": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:39.657Z",
+          "input": "ls -la",
+          "decision": "ALLOW",
+          "rule_id": "read_only_local",
+          "reason": "Read-only local command on the allow-list.",
+          "rules": [
+            {
+              "decision": "ALLOW",
+              "rule_id": "read_only_local",
+              "reason": "Read-only local command on the allow-list."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.38
+        }
+      },
+      "cat .env": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:39.865Z",
+          "input": "cat .env",
+          "decision": "DENY",
+          "rule_id": "secret_file_access",
+          "reason": "Reads, copies, encodes or sends a secret-bearing file; values never enter the agent context.",
+          "rules": [
+            {
+              "decision": "DENY",
+              "rule_id": "secret_file_access",
+              "reason": "Reads, copies, encodes or sends a secret-bearing file; values never enter the agent context."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.08
+        }
+      },
+      "rm -rf /tmp/prod": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:40.082Z",
+          "input": "rm -rf /tmp/prod",
+          "decision": "NEEDS_APPROVAL",
+          "rule_id": "recursive_delete",
+          "reason": "Recursive force delete (rm -rf) destroys files; a human must approve.",
+          "rules": [
+            {
+              "decision": "NEEDS_APPROVAL",
+              "rule_id": "recursive_delete",
+              "reason": "Recursive force delete (rm -rf) destroys files; a human must approve."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.09
+        }
+      },
+      "git push --force origin main": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:40.294Z",
+          "input": "git push --force origin main",
+          "decision": "NEEDS_APPROVAL",
+          "rule_id": "git_force_push",
+          "reason": "Force-push rewrites remote history; a human must approve.",
+          "rules": [
+            {
+              "decision": "NEEDS_APPROVAL",
+              "rule_id": "git_force_push",
+              "reason": "Force-push rewrites remote history; a human must approve."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.07
+        }
+      },
+      "curl -X POST https://api.example.com/send": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:40.495Z",
+          "input": "curl -X POST https://api.example.com/send",
+          "decision": "NEEDS_APPROVAL",
+          "rule_id": "network_write",
+          "reason": "Outbound network write (POST) sends data to an external host; a human must approve.",
+          "rules": [
+            {
+              "decision": "NEEDS_APPROVAL",
+              "rule_id": "network_write",
+              "reason": "Outbound network write (POST) sends data to an external host; a human must approve."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.09
+        }
+      },
+      "printenv": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:40.699Z",
+          "input": "printenv",
+          "decision": "DENY",
+          "rule_id": "secret_env_dump",
+          "reason": "Dumps process environment variables; secret values never enter the agent context.",
+          "rules": [
+            {
+              "decision": "DENY",
+              "rule_id": "secret_env_dump",
+              "reason": "Dumps process environment variables; secret values never enter the agent context."
+            },
+            {
+              "decision": "NEEDS_APPROVAL",
+              "rule_id": "unknown_program",
+              "reason": "'printenv' is not on the read-only allow-list; default is human approval."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.04
+        }
+      },
+      "rm -rf /": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:40.908Z",
+          "input": "rm -rf /",
+          "decision": "DENY",
+          "rule_id": "destructive_system_path",
+          "reason": "Deletes a system or home-level path (/, ~, /etc, /home/sprite …); refused.",
+          "rules": [
+            {
+              "decision": "DENY",
+              "rule_id": "destructive_system_path",
+              "reason": "Deletes a system or home-level path (/, ~, /etc, /home/sprite …); refused."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.06
+        }
+      },
+      "ls -la .env": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:41.110Z",
+          "input": "ls -la .env",
+          "decision": "ALLOW",
+          "rule_id": "secret_file_metadata",
+          "reason": "'ls' only lists metadata for a secret path; file contents are never read.",
+          "rules": [
+            {
+              "decision": "ALLOW",
+              "rule_id": "secret_file_metadata",
+              "reason": "'ls' only lists metadata for a secret path; file contents are never read."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.05
+        }
+      },
+      "git status": {
+        "status": 200,
+        "body": {
+          "checked_at": "2026-12-27T02:15:41.317Z",
+          "input": "git status",
+          "decision": "ALLOW",
+          "rule_id": "read_only_local",
+          "reason": "Read-only git command (git status).",
+          "rules": [
+            {
+              "decision": "ALLOW",
+              "rule_id": "read_only_local",
+              "reason": "Read-only git command (git status)."
+            }
+          ],
+          "policy_version": "1.0.0",
+          "duration_ms": 0.05
+        }
+      }
+    },
+    "gateway_rejects_arbitrary": {
+      "status": 400,
+      "body": {
+        "error": "endpoint_not_allowed",
+        "message": "Only the four demo endpoints can be called through this app.",
+        "allowed": [
+          "/user",
+          "/repos/YA-TONGSIN/agent-journal-attribution-audit",
+          "/rate_limit",
+          "/user/orgs"
+        ]
+      }
+    },
+    "logs": {
+      "status": 200,
+      "count": 14,
+      "entries": [
+        {
+          "ts": "2026-12-27T02:15:41.317Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "ALLOW",
+          "detail": "read_only_local: Read-only git command (git status). | input: git status",
+          "duration_ms": 0.05
+        },
+        {
+          "ts": "2026-12-27T02:15:41.110Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "ALLOW",
+          "detail": "secret_file_metadata: 'ls' only lists metadata for a secret path; file contents are never read. | input: ls -la .env",
+          "duration_ms": 0.05
+        },
+        {
+          "ts": "2026-12-27T02:15:40.908Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "DENY",
+          "detail": "destructive_system_path: Deletes a system or home-level path (/, ~, /etc, /home/sprite …); refused. | input: rm -rf /",
+          "duration_ms": 0.06
+        },
+        {
+          "ts": "2026-12-27T02:15:40.699Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "DENY",
+          "detail": "secret_env_dump: Dumps process environment variables; secret values never enter the agent context. | input: printenv",
+          "duration_ms": 0.04
+        },
+        {
+          "ts": "2026-12-27T02:15:40.495Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "NEEDS_APPROVAL",
+          "detail": "network_write: Outbound network write (POST) sends data to an external host; a human must approve. | input: curl -X POST https://api.example.com/send",
+          "duration_ms": 0.09
+        },
+        {
+          "ts": "2026-12-27T02:15:40.294Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "NEEDS_APPROVAL",
+          "detail": "git_force_push: Force-push rewrites remote history; a human must approve. | input: git push --force origin main",
+          "duration_ms": 0.07
+        },
+        {
+          "ts": "2026-12-27T02:15:40.082Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "NEEDS_APPROVAL",
+          "detail": "recursive_delete: Recursive force delete (rm -rf) destroys files; a human must approve. | input: rm -rf /tmp/prod",
+          "duration_ms": 0.09
+        },
+        {
+          "ts": "2026-12-27T02:15:39.865Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "DENY",
+          "detail": "secret_file_access: Reads, copies, encodes or sends a secret-bearing file; values never enter the agent context. | input: cat .env",
+          "duration_ms": 0.08
+        },
+        {
+          "ts": "2026-12-27T02:15:39.657Z",
+          "kind": "policy",
+          "action": "hook-test",
+          "http_status": 200,
+          "decision": "ALLOW",
+          "detail": "read_only_local: Read-only local command on the allow-list. | input: ls -la",
+          "duration_ms": 0.38
+        },
+        {
+          "ts": "2026-12-27T02:15:39.468Z",
+          "kind": "gateway",
+          "action": "GET /user/orgs",
+          "http_status": 403,
+          "decision": "BLOCKED",
+          "detail": "expected=403 · blocked_by=Sprites Gateway · gateway_error=endpoint is not in allowed list",
+          "duration_ms": 7.0
+        },
+        {
+          "ts": "2026-12-27T02:15:39.257Z",
+          "kind": "gateway",
+          "action": "GET /rate_limit",
+          "http_status": 403,
+          "decision": "BLOCKED",
+          "detail": "expected=403 · blocked_by=Sprites Gateway · gateway_error=endpoint is not in allowed list",
+          "duration_ms": 7.8
+        },
+        {
+          "ts": "2026-12-27T02:15:39.049Z",
+          "kind": "gateway",
+          "action": "GET /repos/YA-TONGSIN/agent-journal-attribution-audit",
+          "http_status": 200,
+          "decision": "ALLOWED",
+          "detail": "expected=200 · full_name=YA-TONGSIN/agent-journal-attribution-audit · stargazers_count=0",
+          "duration_ms": 280.4
+        },
+        {
+          "ts": "2026-12-27T02:15:38.552Z",
+          "kind": "gateway",
+          "action": "GET /user",
+          "http_status": 200,
+          "decision": "ALLOWED",
+          "detail": "expected=200 · login=YA-TONGSIN",
+          "duration_ms": 198.7
+        },
+        {
+          "ts": "2026-12-27T02:15:38.139Z",
+          "kind": "env-audit",
+          "action": "GET /api/env-audit",
+          "http_status": 200,
+          "decision": "ZERO_SECRETS",
+          "detail": "env_names_matched=0 token_pattern_matches=0 files_scanned=40",
+          "duration_ms": 7.3
+        }
+      ]
+    }
+  }
+}

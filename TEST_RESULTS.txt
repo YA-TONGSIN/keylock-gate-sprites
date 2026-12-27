@@ -1,0 +1,58 @@
+# python3 -m unittest discover -s tests -v  (2026-12-27T02:19:45Z)
+test_env_audit_clean (test_app.AppApiTests.test_env_audit_clean) ... ok
+test_env_audit_counts_sensitive_env_names (test_app.AppApiTests.test_env_audit_counts_sensitive_env_names) ... ok
+test_env_audit_detects_token_pattern_without_leaking_value (test_app.AppApiTests.test_env_audit_detects_token_pattern_without_leaking_value) ... ok
+test_env_audit_skips_large_file_and_keeps_scanning (test_app.AppApiTests.test_env_audit_skips_large_file_and_keeps_scanning) ... ok
+test_gateway_allowed_repo_masked (test_app.AppApiTests.test_gateway_allowed_repo_masked) ... ok
+test_gateway_allowed_user_masked_and_no_auth_header (test_app.AppApiTests.test_gateway_allowed_user_masked_and_no_auth_header) ... ok
+test_gateway_bad_json (test_app.AppApiTests.test_gateway_bad_json) ... ok
+test_gateway_blocked_endpoints (test_app.AppApiTests.test_gateway_blocked_endpoints) ... ok
+test_gateway_rejects_arbitrary_endpoint (test_app.AppApiTests.test_gateway_rejects_arbitrary_endpoint) ... ok
+test_hook_test_validation (test_app.AppApiTests.test_hook_test_validation) ... ok
+test_hook_test_verdicts (test_app.AppApiTests.test_hook_test_verdicts) ... ok
+test_index_and_health (test_app.AppApiTests.test_index_and_health) ... ok
+test_logs_clear (test_app.AppApiTests.test_logs_clear) ... ok
+test_logs_persist_to_file (test_app.AppApiTests.test_logs_persist_to_file) ... ok
+test_logs_record_calls_and_redact_secrets (test_app.AppApiTests.test_logs_record_calls_and_redact_secrets) ... ok
+test_meta_lists_four_gateway_tests_and_examples (test_app.AppApiTests.test_meta_lists_four_gateway_tests_and_examples) ... ok
+test_unknown_route_404 (test_app.AppApiTests.test_unknown_route_404) ... ok
+test_disk_wipe_and_fork_bomb_denied (test_policy.DestructiveRulesTests.test_disk_wipe_and_fork_bomb_denied) ... ok
+test_other_rm_needs_approval (test_policy.DestructiveRulesTests.test_other_rm_needs_approval) ... ok
+test_pipe_to_shell_denied (test_policy.DestructiveRulesTests.test_pipe_to_shell_denied) ... ok
+test_protected_rm_denied (test_policy.DestructiveRulesTests.test_protected_rm_denied) ... ok
+test_all_five_examples_are_covered_by_examples_list (test_policy.ExampleTests.test_all_five_examples_are_covered_by_examples_list) ... ok
+test_cat_dotenv_is_denied (test_policy.ExampleTests.test_cat_dotenv_is_denied) ... ok
+test_curl_post_needs_approval (test_policy.ExampleTests.test_curl_post_needs_approval) ... ok
+test_git_force_push_needs_approval (test_policy.ExampleTests.test_git_force_push_needs_approval) ... ok
+test_ls_is_allowed (test_policy.ExampleTests.test_ls_is_allowed) ... ok
+test_rm_rf_needs_approval (test_policy.ExampleTests.test_rm_rf_needs_approval) ... ok
+test_git_force_push_variants (test_policy.GitRulesTests.test_git_force_push_variants) ... ok
+test_git_read_only_allowed (test_policy.GitRulesTests.test_git_read_only_allowed) ... ok
+test_git_write_needs_approval (test_policy.GitRulesTests.test_git_write_needs_approval) ... ok
+test_curl_f_fail_flag_is_not_a_form_flag (test_policy.NetworkRulesTests.test_curl_f_fail_flag_is_not_a_form_flag) ... ok
+test_network_get_allowed (test_policy.NetworkRulesTests.test_network_get_allowed) ... ok
+test_network_write_variants (test_policy.NetworkRulesTests.test_network_write_variants) ... ok
+test_aggregation_deny_beats_approval_beats_allow (test_policy.OtherRulesTests.test_aggregation_deny_beats_approval_beats_allow) ... ok
+test_deterministic (test_policy.OtherRulesTests.test_deterministic) ... ok
+test_empty_input_raises (test_policy.OtherRulesTests.test_empty_input_raises) ... ok
+test_local_writes_need_approval (test_policy.OtherRulesTests.test_local_writes_need_approval) ... ok
+test_long_input_is_capped (test_policy.OtherRulesTests.test_long_input_is_capped) ... ok
+test_package_install_needs_approval (test_policy.OtherRulesTests.test_package_install_needs_approval) ... ok
+test_privilege_and_system_control (test_policy.OtherRulesTests.test_privilege_and_system_control) ... ok
+test_read_only_commands_allowed (test_policy.OtherRulesTests.test_read_only_commands_allowed) ... ok
+test_rules_list_included (test_policy.OtherRulesTests.test_rules_list_included) ... ok
+test_unknown_program_defaults_to_approval (test_policy.OtherRulesTests.test_unknown_program_defaults_to_approval) ... ok
+test_assignment_redacted (test_policy.RedactionTests.test_assignment_redacted) ... ok
+test_github_tokens_redacted (test_policy.RedactionTests.test_github_tokens_redacted) ... ok
+test_length_capped (test_policy.RedactionTests.test_length_capped) ... ok
+test_regex_shape_is_not_a_real_secret (test_policy.RedactionTests.test_regex_shape_is_not_a_real_secret) ... ok
+test_token_shape_values_redacted (test_policy.RedactionTests.test_token_shape_values_redacted) ... ok
+test_env_dumps_denied (test_policy.SecretRulesTests.test_env_dumps_denied) ... ok
+test_secret_file_metadata_is_allowed (test_policy.SecretRulesTests.test_secret_file_metadata_is_allowed) ... ok
+test_secret_files_denied (test_policy.SecretRulesTests.test_secret_files_denied) ... ok
+test_secret_variable_expansion_denied (test_policy.SecretRulesTests.test_secret_variable_expansion_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 1.062s
+
+OK
